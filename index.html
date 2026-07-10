@@ -1,0 +1,3643 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Purr Paws - Layanan asuh (cat sitting) dan kurir antar-jemput kucing profesional di Bandung. Aman, nyaman, higienis, dan penuh kasih sayang dengan real-time update.">
+  <title>Purr Paws - Safe Paws, Happy Purrs</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Tabler Icons CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <style>
+    /* VARIABLES & RESET */
+    :root {
+      --br: #4A2C17;
+      /* Cokelat Tua - Teks Utama */
+      --bm: #7A4A28;
+      /* Cokelat Susu - Subteks */
+      --bt: #C8956A;
+      /* Karamel Hangat - Aksen Primer */
+      --bl: #F3E6D5;
+      /* Latte Lembut - Highlight Background */
+      --bc: #FFFBF7;
+      /* Vanilla Cream - Background Halaman */
+      --bd: #EADDC9;
+      /* Biskuit - Garis Batas & Border */
+      --bw: #FFFFFF;
+      /* Putih Bersih - Background Card */
+      --bp: #ECA886;
+      /* Peach Manis - Sorotan */
+      --bgreen: #25D366;
+      /* Hijau WhatsApp */
+      --font-heading: 'Fredoka', sans-serif;
+      --font-body: 'Quicksand', sans-serif;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bc);
+      color: var(--br);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* CUSTOM MOUSE PAW TRAIL */
+    .paw-trail {
+      position: absolute;
+      color: var(--bt);
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+      font-size: 16px;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    /* SITE WRAPPER */
+    .site {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP BAR PROMO */
+    .promo-bar {
+      background-color: var(--bm);
+      color: var(--bc);
+      text-align: center;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      letter-spacing: 0.05em;
+      position: relative;
+      z-index: 101;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .promo-bar i {
+      animation: heartBeat 1.5s infinite;
+    }
+
+    @keyframes heartBeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.2);
+      }
+    }
+
+    /* HEADER & NAVIGATION */
+    .nav {
+      background-color: rgba(255, 251, 247, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px dashed var(--bd);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .nav-logo img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 50%;
+      background-color: var(--bl);
+      padding: 2px;
+      border: 2px solid var(--bd);
+      transition: var(--transition);
+    }
+
+    .nav-logo:hover img {
+      transform: scale(1.1) rotate(10deg);
+    }
+
+    .nav-brand {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--br);
+      line-height: 1.1;
+    }
+
+    .nav-tagline {
+      font-size: 11px;
+      color: var(--bm);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--bm);
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 20px;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background-color: var(--bl);
+      color: var(--br);
+    }
+
+    /* MUSIC CONTROLLER */
+    .music-control-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .music-toggle-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bw);
+      border: 2px solid var(--bd);
+      color: var(--br);
+      border-radius: 24px;
+      padding: 6px 14px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .music-toggle-btn:hover {
+      background: var(--bl);
+      border-color: var(--bt);
+      transform: translateY(-2px);
+    }
+
+    .music-toggle-btn.playing {
+      background: var(--br);
+      color: var(--bw);
+      border-color: var(--br);
+      box-shadow: 0 4px 10px rgba(74, 44, 23, 0.2);
+    }
+
+    .wave-container {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .music-wave-bar {
+      width: 2px;
+      height: 6px;
+      background: var(--br);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .music-toggle-btn.playing .music-wave-bar {
+      background: var(--bw);
+      animation: bounceWave 0.8s ease-in-out infinite alternate;
+    }
+
+    .bar-1 {
+      animation-delay: 0.1s;
+    }
+
+    .bar-2 {
+      animation-delay: 0.3s;
+    }
+
+    .bar-3 {
+      animation-delay: 0.2s;
+    }
+
+    @keyframes bounceWave {
+      0% {
+        height: 4px;
+      }
+
+      100% {
+        height: 14px;
+      }
+    }
+
+    .nav-cta {
+      background-color: var(--br);
+      color: #fff;
+      border: none;
+      border-radius: 24px;
+      padding: 8px 18px;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(74, 44, 23, 0.1);
+      transition: var(--transition);
+    }
+
+    .nav-cta:hover {
+      background-color: var(--bm);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(74, 44, 23, 0.15);
+    }
+
+    /* PAGES */
+    .page {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      flex-grow: 1;
+    }
+
+    .page.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background-color: var(--bc);
+      padding: 60px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      border-bottom: 2px dashed var(--bd);
+    }
+
+    .hero-content {
+      text-align: left;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bl);
+      color: var(--br);
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 30px;
+      margin-bottom: 18px;
+      border: 1px solid var(--bd);
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--br);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--bm);
+      font-size: 15px;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--br);
+      color: #fff;
+      border: none;
+      border-radius: 28px;
+      padding: 12px 26px;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(74, 44, 23, 0.15);
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--bm);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(74, 44, 23, 0.2);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--bgreen);
+      color: #fff;
+      border: none;
+      border-radius: 28px;
+      padding: 12px 26px;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.15);
+      transition: var(--transition);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #20ba59;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.2);
+    }
+
+    /* HERO IMAGE COMPONENT */
+    .hero-image-container {
+      position: relative;
+      width: 380px;
+      height: 380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+    .hero-main-logo{
+      position: relative;
+      width: 290px;
+      height: 290px;
+      object-fit: contain;
+      z-index: 2;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 18px 35px rgba(74, 44, 23, 0.18));
+      transition: all 0.3s ease;
+    }
+
+    /* paste mulai di sini */
+
+    .hero-cat {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
+      border-radius: 42% 58% 63% 37% / 34% 46% 54% 66%;
+      box-shadow: 0 20px 40px rgba(0,0,0,.15);
+
+      animation: floatcat 4s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-cat:hover {
+      transform:translateY(-6px) scale(1.03);
+    }
+
+    @keyframes floatcat {
+      0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+    .hero-logo-circle {
+    position: absolute;
+    bottom: 15px;
+    right: -15px;
+    width: 125px;
+    height: 125px;
+    background: rgba(255, 255, 255, .96);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #fff;
+    box-shadow: 
+        0 15px 35px rgba(0,0,0,.15),
+        0 0 0 3px rgba(218,184,140, .25);
+
+    z-index: 10;
+
+    transition: .35s ease;
+}
+
+.hero-logo-small {
+    width: 82px;
+    height: auto;
+    object-fit: contain;
+}
+
+.hero-logo-circle:hover{
+    transform: scale(1.08) rotate(5deg);
+    box-shadow:
+        0 22px 45px rgba(0,0,0,.20),
+        0 0 0 4px rgba(218,184,140,.35);         
+}
+
+    @keyframes floatingLogo{
+      0%{
+        transform: translateY(0);
+      }
+
+      50%{
+        transform: translateY(-8px);
+      }
+
+      100%{
+        transform: translateY(0);
+      }
+    }
+
+    .hero-logo-circle{
+      animation: floatingLogo 3s ease-in-out infinite;
+    }
+
+
+    @keyframes morph {
+      0% {
+        border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+      }
+
+      100% {
+        border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%;
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    /* SECTION LAYOUTS */
+    .sec {
+      padding: 60px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .sec-alt {
+      background-color: var(--bw);
+      border-top: 2px dashed var(--bd);
+      border-bottom: 2px dashed var(--bd);
+      padding: 60px 24px;
+    }
+
+    .sec-alt-content {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .sec-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .sec-label {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--bt);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--br);
+      margin-bottom: 10px;
+    }
+
+    .sec-sub {
+      font-size: 14px;
+      color: var(--bm);
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .dline {
+      height: 2px;
+      width: 40px;
+      background-color: var(--bd);
+    }
+
+    .divider i {
+      color: var(--bp);
+      font-size: 16px;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    /* STEP CARD / CARA KERJA */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .step {
+      background-color: var(--bc);
+      border: 2px solid var(--bd);
+      border-radius: 20px;
+      padding: 30px 20px;
+      text-align: center;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .step:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(74, 44, 23, 0.05);
+      border-color: var(--bt);
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      background-color: var(--bt);
+      color: var(--bw);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 auto 16px;
+      border: 3px solid var(--bl);
+    }
+
+    .step h4 {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--br);
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 13px;
+      color: var(--bm);
+      line-height: 1.6;
+    }
+
+    /* GRID LAYOUTS */
+    .g3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .g2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 30px;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--bw);
+      border: 2px solid var(--bd);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(74, 44, 23, 0.06);
+      border-color: var(--bt);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--bl);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 22px;
+      color: var(--bm);
+      border: 1px solid var(--bd);
+      transition: var(--transition);
+    }
+
+    .card:hover .card-icon {
+      background-color: var(--bt);
+      color: var(--bw);
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .card h3 {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--br);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--bm);
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .card-price {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px dashed var(--bd);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      color: var(--bt);
+      font-weight: 600;
+    }
+
+    .card-btn {
+      margin-top: 12px;
+      background: var(--bl);
+      border: 2px solid var(--bd);
+      color: var(--br);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .card-btn:hover {
+      background: var(--br);
+      color: var(--bw);
+      border-color: var(--br);
+    }
+
+    /* MENGAPA PURR PAWS */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .why-card {
+      background: var(--bc);
+      border: 2px solid var(--bd);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .why-card:hover {
+      transform: scale(1.03);
+      border-color: var(--bt);
+      box-shadow: 0 8px 24px rgba(74, 44, 23, 0.04);
+    }
+
+    .why-card i {
+      font-size: 32px;
+      color: var(--bt);
+      margin-bottom: 12px;
+      display: inline-block;
+      transition: var(--transition);
+    }
+
+    .why-card:hover i {
+      transform: scale(1.1);
+      color: var(--br);
+    }
+
+    .why-card h3 {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--br);
+      margin-bottom: 6px;
+    }
+
+    .why-card p {
+      font-size: 12.5px;
+      color: var(--bm);
+      line-height: 1.55;
+    }
+
+    /* VISI MISI STYLING */
+    .visi-misi-card {
+      background: var(--bw);
+      border: 2px solid var(--bd);
+      border-radius: 24px;
+      padding: 30px;
+      transition: var(--transition);
+    }
+
+    .visi-misi-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 24px rgba(74, 44, 23, 0.05);
+    }
+
+    .visi-misi-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--bl);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--bm);
+      margin-bottom: 16px;
+      border: 2px solid var(--bd);
+    }
+
+    .visi-misi-card h3 {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .visi-misi-list {
+      list-style: none;
+    }
+
+    .visi-misi-list li {
+      font-size: 13.5px;
+      color: var(--bm);
+      margin-bottom: 8px;
+      display: flex;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .visi-misi-list li i {
+      color: var(--bt);
+      margin-top: 3px;
+    }
+
+    /* SEJARAH SECTION */
+    .sejarah-card {
+      background: var(--bw);
+      border: 2px solid var(--bd);
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .sejarah-desc h3 {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      color: var(--br);
+      margin-bottom: 14px;
+    }
+
+    .sejarah-desc p {
+      font-size: 14px;
+      color: var(--bm);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .timeline {
+      position: relative;
+      border-left: 2px dashed var(--bd);
+      padding-left: 20px;
+      margin-left: 10px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -27px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--bt);
+      border: 3px solid var(--bw);
+      box-shadow: 0 0 0 2px var(--bd);
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-year {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--bt);
+    }
+
+    .timeline-title {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--br);
+      margin-bottom: 2px;
+    }
+
+    .timeline-text {
+      font-size: 12px;
+      color: var(--bm);
+    }
+
+    /* STRUKTUR ORGANISASI */
+    .org-chart {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .org-level {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+
+    .org-card {
+      background: #fff;
+      border: 2px solid var(--bd);
+      border-radius: 22px;
+      padding: 24px;
+      width: 260px;
+      text-align: center;
+      transition: .3s;
+      
+    }
+
+    .org-avatar-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    margin: 0 auto 15px;
+    border: 4px solid #f5e6d6;
+  }
+
+    .org-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--bt);
+      box-shadow: 0 8px 24px rgba(74, 44, 23, 0.05);
+    }
+
+    .org-card::after {
+      content: '🐾';
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      font-size: 14px;
+      opacity: 0.2;
+    }
+
+    .org-avatar {
+      width: 60px;
+      height: 60px;
+      background-color: var(--bl);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--br);
+      border: 2px solid var(--bd);
+    }
+
+    .org-card h3 {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--br);
+    }
+
+    .org-role {
+      display: inline-block;
+      background-color: var(--bl);
+      color: var(--br);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--bd);
+    }
+
+    .org-desc {
+      font-size: 11.5px;
+      color: var(--bm);
+      line-height: 1.4;
+    }
+
+    /* GALERI STYLING */
+    .galeri-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+      justify-content: center;
+    }
+
+    .gtab {
+      background: var(--bw);
+      border: 2px solid var(--bd);
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--bm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .gtab:hover,
+    .gtab.active {
+      background: var(--br);
+      color: var(--bw);
+      border-color: var(--br);
+      transform: translateY(-2px);
+    }
+
+    .galeri-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .galeri-item {
+      background: var(--bl);
+      border-radius: 16px;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: var(--bm);
+      border: 2px solid var(--bd);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .galeri-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(74, 44, 23, 0.4);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .galeri-item:hover {
+      transform: scale(1.03);
+      border-color: var(--bt);
+    }
+
+    .galeri-item:hover::before {
+      opacity: 1;
+    }
+
+    .galeri-item-overlay {
+      position: absolute;
+      color: var(--bw);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .galeri-item:hover .galeri-item-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .galeri-item i {
+      transition: var(--transition);
+    }
+
+    .galeri-item:hover i {
+      transform: scale(0.8);
+      opacity: 0.1;
+    }
+
+    /* TESTIMONI */
+    .testi-stats {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .testi-stat-box {
+      background: var(--bw);
+      border: 2px solid var(--bd);
+      border-radius: 20px;
+      padding: 16px 30px;
+      text-align: center;
+      min-width: 140px;
+      transition: var(--transition);
+    }
+
+    .testi-stat-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--bt);
+    }
+
+    .stat-num {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--br);
+    }
+
+    .stat-stars {
+      color: var(--bt);
+      font-size: 14px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--bm);
+      margin-top: 4px;
+    }
+
+    .testi-card {
+      background: var(--bc);
+      border: 2px solid var(--bd);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .testi-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--bt);
+      background-color: var(--bw);
+    }
+
+    .stars {
+      color: var(--bt);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .testi-card p {
+      font-size: 13px;
+      color: var(--bm);
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--br);
+      border: 1px solid var(--bd);
+    }
+
+    .author-name {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--br);
+    }
+
+    .author-sub {
+      font-size: 11px;
+      color: var(--bm);
+    }
+
+    /* CTA CONTAINER */
+    .cta-container {
+      margin-top: 40px;
+    }
+
+    .cta-box {
+      background-color: var(--br);
+      border-radius: 24px;
+      padding: 40px 30px;
+      text-align: center;
+      color: var(--bc);
+      position: relative;
+      overflow: hidden;
+      border: 3px solid var(--bl);
+      box-shadow: 0 8px 24px rgba(74, 44, 23, 0.1);
+    }
+
+    .cta-box::before {
+      content: '🐾';
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      font-size: 80px;
+      opacity: 0.05;
+      transform: rotate(-20deg);
+    }
+
+    .cta-box::after {
+      content: '🐾';
+      position: absolute;
+      right: 10px;
+      bottom: -20px;
+      font-size: 100px;
+      opacity: 0.05;
+      transform: rotate(15deg);
+    }
+
+    .cta-box h2 {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      font-size: 13.5px;
+      max-width: 500px;
+      margin: 0 auto 22px;
+      opacity: 0.9;
+    }
+
+    /* FAQ STYLING */
+    .faq-wrapper {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background-color: var(--bw);
+      border: 2px solid var(--bd);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .faq-item:hover {
+      border-color: var(--bt);
+    }
+
+    .faq-q {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--br);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 20px;
+      font-size: 13px;
+      color: var(--bm);
+      line-height: 1.6;
+      transition: max-height 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), padding 0.3s ease;
+    }
+
+    .faq-item.open {
+      border-color: var(--bt);
+      box-shadow: 0 4px 12px rgba(74, 44, 23, 0.03);
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding-bottom: 16px;
+    }
+
+    .faq-icon {
+      font-size: 16px;
+      color: var(--bt);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* CONTACT FORM */
+    .form-wrap {
+      background: var(--bw);
+      border: 2px solid var(--bd);
+      border-radius: 24px;
+      padding: 30px;
+      position: relative;
+    }
+
+    .form-title {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--br);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fr {
+      margin-bottom: 14px;
+    }
+
+    .fr label {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--br);
+      margin-bottom: 4px;
+    }
+
+    .fr input,
+    .fr select,
+    .fr textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid var(--bd);
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      background: var(--bc);
+      color: var(--br);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .fr input:focus,
+    .fr select:focus,
+    .fr textarea:focus {
+      border-color: var(--bt);
+      background: var(--bw);
+      box-shadow: 0 0 0 3px var(--bl);
+    }
+
+    .fr textarea {
+      height: 90px;
+      resize: none;
+    }
+
+    .fr-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .success-box {
+      background-color: #EAF3DE;
+      border: 2px solid #97C459;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      color: #3B6D11;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      margin-top: 16px;
+      display: none;
+      animation: popIn 0.3s ease;
+    }
+
+    .success-box i {
+      font-size: 28px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* CONTACT INFO */
+    .contact-info {
+      background: var(--bw);
+      border: 2px solid var(--bd);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .contact-info h3 {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--br);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ci-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--bm);
+      margin-bottom: 14px;
+    }
+
+    .ci-row i {
+      color: var(--bt);
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    /* MAP CONTAINER */
+    .map-container {
+      background-color: var(--bl);
+      border: 2px solid var(--bd);
+      border-radius: 20px;
+      height: 180px;
+      margin-top: 14px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-bg-effect {
+      position: absolute;
+      inset: 0;
+      opacity: 0.15;
+      background-image: radial-gradient(var(--br) 1px, transparent 1px);
+      background-size: 10px 10px;
+    }
+
+    .map-tag {
+      background: var(--bw);
+      border: 2px solid var(--bd);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      z-index: 1;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(74, 44, 23, 0.05);
+    }
+
+    /* FOOTER STYLING */
+    .footer {
+      background-color: var(--br);
+      color: var(--bc);
+      padding: 50px 24px 24px;
+      border-top: 3px solid var(--bt);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto 30px;
+    }
+
+    .footer h4 {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+      border-bottom: 2px dashed rgba(255, 251, 247, 0.15);
+      padding-bottom: 8px;
+    }
+
+    .footer p {
+      font-size: 12px;
+      opacity: 0.8;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer ul li {
+      font-size: 12px;
+      opacity: 0.75;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .footer ul li:hover {
+      opacity: 1;
+      color: var(--bt);
+      transform: translateX(4px);
+    }
+
+    .footer-fi {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      opacity: 0.8;
+      margin-bottom: 10px;
+    }
+
+    .footer-fi i {
+      font-size: 16px;
+      color: var(--bt);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .footer-socials i {
+      font-size: 20px;
+      opacity: 0.75;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .footer-socials i:hover {
+      opacity: 1;
+      color: var(--bt);
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    .footer-copy {
+      border-top: 1px solid rgba(255, 251, 247, 0.15);
+      padding-top: 20px;
+      font-size: 11.5px;
+      opacity: 0.7;
+      text-align: center;
+      font-family: var(--font-heading);
+    }
+
+    /* RESPONSIVENESS */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 40px 20px;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-btns {
+        justify-content: center;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .sejarah-card {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wa-float {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+        bottom: 18px;
+        right: 18px;
+      }
+
+      .wa-float-tooltip {
+        display: none;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       SCROLL REVEAL ANIMATION
+       ------------------------------------------------------------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal.reveal-scale {
+      transform: translateY(28px) scale(0.96);
+    }
+
+    .reveal.reveal-scale.in-view {
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       FLOATING WHATSAPP BUTTON
+       ------------------------------------------------------------- */
+    .wa-float {
+      position: fixed;
+      bottom: 26px;
+      right: 26px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #2FE070, var(--bgreen));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 28px;
+      cursor: pointer;
+      z-index: 998;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.45);
+      transition: var(--transition);
+      animation: waFabIntro 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s backwards;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.08) translateY(-4px);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.55);
+    }
+
+    .wa-float:active {
+      transform: scale(0.96);
+    }
+
+    .wa-float::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--bgreen);
+      z-index: -1;
+      animation: waFabPulse 2.4s ease-out infinite;
+    }
+
+    .wa-float i {
+      position: relative;
+      animation: waFabIconBounce 2.8s ease-in-out infinite;
+    }
+
+    .wa-float-tooltip {
+      position: absolute;
+      right: 74px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--br);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-family: var(--font-heading);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(74, 44, 23, 0.2);
+    }
+
+    .wa-float-tooltip::after {
+      content: '';
+      position: absolute;
+      left: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 6px solid transparent;
+      border-left-color: var(--br);
+    }
+
+    .wa-float:hover .wa-float-tooltip {
+      opacity: 1;
+      right: 80px;
+    }
+
+    @keyframes waFabIntro {
+      from {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes waFabPulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.55;
+      }
+
+      100% {
+        transform: scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    @keyframes waFabIconBounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+
+    /* -------------------------------------------------------------
+       PRELOADER / LOADING SCREEN
+       ------------------------------------------------------------- */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: var(--bc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-inner {
+      text-align: center;
+    }
+
+    .preloader-paw-ring {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 18px;
+    }
+
+    .preloader-paw-ring i {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      margin-left: -10px;
+      font-size: 20px;
+      color: var(--bt);
+      transform-origin: 10px 35px;
+      animation: pawRingSpin 1.1s linear infinite;
+    }
+
+    .preloader-paw-ring i:nth-child(1) {
+      animation-delay: 0s;
+      opacity: 1;
+    }
+
+    .preloader-paw-ring i:nth-child(2) {
+      animation-delay: -0.28s;
+      opacity: 0.75;
+    }
+
+    .preloader-paw-ring i:nth-child(3) {
+      animation-delay: -0.56s;
+      opacity: 0.5;
+    }
+
+    .preloader-paw-ring i:nth-child(4) {
+      animation-delay: -0.84s;
+      opacity: 0.25;
+    }
+
+    @keyframes pawRingSpin {
+      from {
+        transform: rotate(0deg) translateY(0);
+      }
+
+      to {
+        transform: rotate(360deg) translateY(0);
+      }
+    }
+
+    .preloader-brand {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--br);
+      letter-spacing: 0.02em;
+    }
+
+    .preloader-sub {
+      font-size: 12.5px;
+      color: var(--bm);
+      margin-top: 6px;
+    }
+
+    /* -------------------------------------------------------------
+       SCROLL PROGRESS BAR
+       ------------------------------------------------------------- */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--bt), var(--bp));
+      z-index: 200;
+      transition: width 0.1s ease-out;
+    }
+
+    /* -------------------------------------------------------------
+       3D CARD TILT
+       ------------------------------------------------------------- */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* -------------------------------------------------------------
+       CONFETTI / PAW BURST
+       ------------------------------------------------------------- */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 9999;
+      pointer-events: none;
+      font-size: 18px;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(110vh) rotate(var(--spin, 360deg));
+        opacity: 0.2;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-paw-ring">
+        <i class="ti ti-paw-filled"></i>
+        <i class="ti ti-paw-filled"></i>
+        <i class="ti ti-paw-filled"></i>
+        <i class="ti ti-paw-filled"></i>
+      </div>
+      <div class="preloader-brand">Purr Paws</div>
+      <div class="preloader-sub">Menyiapkan kehangatan untuk anabul Anda...</div>
+    </div>
+  </div>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="site">
+    <!-- TOP BAR -->
+    <div class="promo-bar">
+      <i class="ti ti-paw"></i>
+      <span>Konsultasi pertama GRATIS! Hubungi kami sekarang via WhatsApp</span>
+      <i class="ti ti-paw"></i>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav">
+      <div class="nav-logo" onclick="goPage('beranda')">
+        <img src="logo purr paws.png" alt="Purr Paws Logo">
+        <div>
+          <div class="nav-brand">Purr Paws</div>
+          <div class="nav-tagline">Safe Paws, Happy Purrs</div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <span class="nav-link active" id="nl-beranda" onclick="goPage('beranda')">Beranda</span>
+        <span class="nav-link" id="nl-tentang" onclick="goPage('tentang')">Tentang Kami</span>
+        <span class="nav-link" id="nl-layanan" onclick="goPage('layanan')">Layanan</span>
+        <span class="nav-link" id="nl-galeri" onclick="goPage('galeri')">Galeri</span>
+        <span class="nav-link" id="nl-testimoni" onclick="goPage('testimoni')">Testimoni</span>
+        <span class="nav-link" id="nl-faq" onclick="goPage('faq')">FAQ</span>
+        <span class="nav-link" id="nl-kontak" onclick="goPage('kontak')">Kontak</span>
+      </div>
+
+      <div class="music-control-wrap">
+        <!-- CUTE SOUND TOGGLE -->
+        <button class="music-toggle-btn" onclick="toggleMusic()" aria-label="Nyalakan Musik">
+          <i id="music-icon" class="ti ti-music"></i>
+          <span id="music-text">Musik</span>
+          <div class="wave-container">
+            <span class="music-wave-bar bar-1"></span>
+            <span class="music-wave-bar bar-2"></span>
+            <span class="music-wave-bar bar-3"></span>
+          </div>
+        </button>
+        <button class="nav-cta" onclick="goPage('kontak')">Pesan Sekarang</button>
+      </div>
+    </nav>
+
+    <!-- 1. BERANDA (HOME) -->
+    <div class="page active" id="pg-beranda">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="ti ti-shield-check"></i>
+            <span>🐾 Teman Terpercaya untuk Perawatan Anabul di Bandung</span>
+          </div>
+          <h1>Ketenangan bagi Anda,<br>Kebahagiaan bagi Kucing Anda</h1>
+          <p>Lagi sibuk atau harus pergi? Tenang, anabul tetap dirawat dengan penuh kasih di rumah atau kami antar dengan aman ke tujuan yang dibutuhkan. Kami merawat anabul
+            Anda dengan penuh cinta, dilengkapi laporan harian foto dan video real-time via WhatsApp.</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="goPage('kontak')">
+              <i class="ti ti-calendar-event"></i> Pesan Layanan
+            </button>
+            <button class="btn-whatsapp" onclick="openWA()">
+              <i class="ti ti-brand-whatsapp"></i> Chat WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-image-container">
+
+          <div class="hero-bg-blob"></div>
+
+          <img src="cat-hero.jpg"
+              alt="Kucing Purr Paws"
+              class="hero-cat">
+
+          <div class="hero-logo-circle">
+              <img src="logo purr paws.png"
+                  alt="Purr Paws Logo"
+                  class="hero-logo-small">
+          </div>
+        </div>
+      
+      </div>
+
+      <!-- CARA KERJA -->
+      <div class="sec-alt">
+        <div class="sec-alt-content">
+          <div class="sec-header">
+            <div class="sec-label">Cara Kerja</div>
+            <div class="sec-title">Pesan dalam 3 Langkah Mudah</div>
+            <div class="divider">
+              <div class="dline"></div><i class="ti ti-heart-filled"></i>
+              <div class="dline"></div>
+            </div>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <h4>Pesan via WhatsApp</h4>
+              <p>Ceritakan kebutuhan anabulmu lewat WhatsApp. Kami siap membantu memilih layanan yang paling sesuai.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <h4>Konfirmasi Jadwal</h4>
+              <p>Admin mengonfirmasi jadwal asuh, alamat, dan kebutuhan khusus dalam 1 jam.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <h4>Anabul Terawat Bahagia</h4>
+              <p>Sitter datang ke rumah atau kurir menjemput tepat waktu. Dapat update foto/video berkala!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYANAN OVERVIEW -->
+      <div class="sec">
+        <div class="sec-header">
+          <div class="sec-label">Layanan Kami</div>
+          <div class="sec-title">Produk & Jasa Untuk Kucing Anda</div>
+          <div class="sec-sub">Kami menyediakan 6 layanan unggulan terbaik untuk memastikan kebutuhan anabul terpenuhi
+            dengan baik.</div>
+          <div class="divider">
+            <div class="dline"></div><i class="ti ti-heart-filled"></i>
+            <div class="dline"></div>
+          </div>
+        </div>
+
+        <div class="g3">
+          <div class="card">
+            <div class="card-icon"><i class="ti ti-home"></i></div>
+            <h3>Home Cat Sitting</h3>
+            <p>Anabul tetap nyaman di rumah sendiri, sementara kami datang untuk memberi makan, bermain, membersihkan litter box, dan memastikan semuanya baik-baik saja. Kucing tetap nyaman di kandang sendiri.</p>
+            <span class="card-btn" onclick="goPage('layanan')">Lihat Detail →</span>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="ti ti-car"></i></div>
+            <h3>Cat Escort</h3>
+            <p>Layanan Antar-jemput kucing ke klinik hewan, pet shop, atau lokasi grooming dengan menggunakan sepeda motor dengan carrier yang aman.</p>
+            <span class="card-btn" onclick="goPage('layanan')">Lihat Detail →</span>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="ti ti-sparkles"></i></div>
+            <h3>Grooming Partner</h3>
+            <p>Kami membantu mengantar dan mendampingi anabul ke grooming partner agar tetap bersih, sehat dan nyaman selama proses perawatan.</p>
+            <span class="card-btn" onclick="goPage('layanan')">Lihat Detail →</span>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="ti ti-shopping-bag"></i></div>
+            <h3>Pet Shop Partner</h3>
+            <p>Jasa titip belanja keperluan pakan kucing, pasir kemasan, suplemen, mainan kucing, di toko terlengkap.
+            </p>
+            <span class="card-btn" onclick="goPage('layanan')">Lihat Detail →</span>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="ti ti-stethoscope"></i></div>
+            <h3>Vet Care Partner</h3>
+            <p>Mengantar dan mendampingi anabul konsultasi ke dokter hewan terpercaya saat Anda sibuk bekerja.</p>
+            <span class="card-btn" onclick="goPage('layanan')">Lihat Detail →</span>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="ti ti-building-community"></i></div>
+            <h3>Boarding Partner</h3>
+            <p>Layanan penitipan hotel/ boarding kucing terverifikasi bersih, wangi, dan dipantau setiap hari.</p>
+            <span class="card-btn" onclick="goPage('layanan')">Lihat Detail →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MENGAPA MEMILIH KAMI -->
+      <div class="sec-alt">
+        <div class="sec-alt-content">
+          <div class="sec-header">
+            <div class="sec-label">Kelebihan Kami</div>
+            <div class="sec-title">Mengapa Memilih Purr Paws?</div>
+            <div class="divider">
+              <div class="dline"></div><i class="ti ti-heart-filled"></i>
+              <div class="dline"></div>
+            </div>
+          </div>
+
+          <div class="why-grid">
+            <div class="why-card">
+              <i class="ti ti-certificate"></i>
+              <h3>Certified Handler</h3>
+              <p>Pet sitter kami telah terseleksi dan berpengalaman sehingga mampu memberikan perawatan terbaik sesuai kebutuhan setiap kucing.</p>
+            </div>
+            <div class="why-card">
+              <i class="ti ti-shield-check"></i>
+              <h3>Armada Higienis</h3>
+              <p>Layanan Cat Escort menggunakan kendaraan yang bersih, aman, dan nyaman untuk mendampingi perjalanan anabul.</p>
+            </div>
+            <div class="why-card">
+              <i class="ti ti-video"></i>
+              <h3>Real-Time Update</h3>
+              <p>Setiap kunjungan dilengkapi Purr Report berupa foto, video, dan laporan aktivitas sehingga pemilik tetap tenang.</p>
+            </div>
+            <div class="why-card">
+              <i class="ti ti-clock"></i>
+              <h3>Tepat Waktu</h3>
+              <p>Perawatan dilakukan sesuai jadwal yang telah disepakati agar rutinitas dan kenyamanan kucing tetap terjaga.</p>
+            </div>
+            <div class="why-card">
+              <i class="ti ti-stars"></i>
+              <h3>Mitra Terbaik</h3>
+              <p>Bermitra dengan klinik hewan, pet grooming, pet boarding, dan pet shop terpercaya untuk memenuhi kebutuhan anabul.</p>
+            </div>
+            <div class="why-card">
+              <i class="ti ti-heart"></i>
+              <h3>Penuh Kasih Sayang</h3>
+              <p>Setiap layanan diberikan dengan pendekatan personal melalui perawatan yang disesuaikan dengan karakter dan kebutuhan masing-masing kucing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TESTIMONI PREVIEW -->
+      <div class="sec">
+        <div class="sec-header">
+          <div class="sec-label">Testimoni</div>
+          <div class="sec-title">Ulasan Cat Parent Sahabat Purr Paws</div>
+          <div class="divider">
+            <div class="dline"></div><i class="ti ti-heart-filled"></i>
+            <div class="dline"></div>
+          </div>
+        </div>
+
+        <div class="g3">
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Purr Paws sangat membantu! Sitter-nya ramah, kucing saya tenang di rumah, dapat update foto tiap jam.
+              Liburan saya jadi tenang."</p>
+            <div class="testi-author">
+              <div class="avatar">DA</div>
+              <div>
+                <div class="author-name">Dinda A.</div>
+                <div class="author-sub">Dago, Bandung</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Layanan kurir kucing terbaik! Menggunakan cargo steril ber-AC. Kucing saya yang penakut tidak stres
+              selama di jalan menuju klinik."</p>
+            <div class="testi-author">
+              <div class="avatar">RP</div>
+              <div>
+                <div class="author-name">Ricky P.</div>
+                <div class="author-sub">Ciumbuleuit, Bandung</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Rekomendasi boarding hotel kucingnya mantap. Bersih, ada laporan video CCTV, dan diantar jemput dengan
+              selamat."</p>
+            <div class="testi-author">
+              <div class="avatar">NS</div>
+              <div>
+                <div class="author-name">Nadia S.</div>
+                <div class="author-sub">Buah Batu, Bandung</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:24px;">
+          <span class="card-btn" onclick="goPage('testimoni')">Lihat Semua Ulasan →</span>
+        </div>
+      </div>
+
+      <!-- BOX CTA -->
+      <div class="sec-alt">
+        <div class="cta-container">
+          <div class="cta-box">
+            <h2>Yuk, Berikan Perawatan Terbaik Untuk Anabul Anda!</h2>
+            <p>Konsultasikan kebutuhan asuh atau kurir kucing secara gratis. Admin kami siap melayani Anda setiap hari
+              mulai pukul 07.00 - 20.00 WIB.</p>
+            <button class="btn-whatsapp" onclick="openWA()">
+              <i class="ti ti-brand-whatsapp"></i> Hubungi via WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. TENTANG KAMI -->
+    <div class="page" id="pg-tentang">
+      <div
+        style="background-color: var(--bl); padding: 50px 24px; text-align: center; border-bottom: 2px dashed var(--bd);">
+        <div class="sec-label">Mengenal Lebih Dekat</div>
+        <div class="sec-title">Tentang Purr Paws</div>
+        <p style="font-size: 15px; color: var(--bm); max-width: 600px; margin: 8px auto 0;">Didirikan atas dasar cinta
+          mendalam terhadap kucing, Purr Paws berkomitmen memberikan layanan asuh dan kurir kucing paling aman dan
+          terpercaya di Bandung.</p>
+      </div>
+
+      <!-- SEJARAH JASA CAT SITTING -->
+      <div class="sec">
+        <div class="sejarah-card">
+          <div class="sejarah-desc">
+            <div class="sec-label">Sejarah Jasa</div>
+            <h3>Asal Usul Professional Cat Sitting</h3>
+            <p>Sejarah jasa asuh kucing (cat sitting) memiliki akar panjang. Kucing telah menjadi bagian penting dari
+              peradaban manusia sejak zaman Mesir Kuno, di mana mereka dipuja sebagai simbol perlindungan. Secara
+              modern, profesi cat sitting mulai berkembang pesat pada tahun 1980-an di Amerika dan Eropa.</p>
+            <p>Meningkatnya kesibukan pemilik hewan dan kesadaran bahwa kucing adalah hewan teritorial yang rentan stres
+              jika dipindahkan dari rumahnya memicu lahirnya jasa asuh profesional. Purr Paws hadir di Indonesia untuk
+              mengadopsi standar internasional asuhan kucing rumahan yang aman, higienis, dan tanpa stres.</p>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-year">Era Kuno</span>
+              <div class="timeline-title">Hewan Suci & Penjaga Istana</div>
+              <p class="timeline-text">Kucing dipelihara dengan fasilitas khusus di kuil Mesir Kuno dan diawasi oleh
+                pawang khusus.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">Tahun 1980-an</span>
+              <div class="timeline-title">Lahirnya Pet Sitting Modern</div>
+              <p class="timeline-text">Munculnya asosiasi pengasuh hewan profesional di barat guna mempermudah pemilik
+                hewan saat bepergian.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">Masa Kini</span>
+              <div class="timeline-title">Era Purr Paws di Indonesia</div>
+              <p class="timeline-text">Asuhan digital terintegrasi WhatsApp dengan update berkala dan handler terlatih
+                animal handling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISI, MISI & NILAI -->
+      <div class="sec-alt">
+        <div class="sec-alt-content">
+          <div class="sec-header">
+            <div class="sec-label">Fokus Kami</div>
+            <div class="sec-title">Visi & Misi Purr Paws</div>
+            <div class="divider">
+              <div class="dline"></div><i class="ti ti-heart-filled"></i>
+              <div class="dline"></div>
+            </div>
+          </div>
+
+          <div class="g2" style="max-width:900px; margin:0 auto;">
+            <div class="visi-misi-card">
+              <div class="visi-misi-icon"><i class="ti ti-eye"></i></div>
+              <h3>Visi</h3>
+              <p style="font-size:14px; color:var(--bm); line-height:1.7;">Menjadi penyedia layanan pet sitting dan pet transport kucing yang menghadirkan perawatan profesional, aman, dan penuh kasih, 
+                sehingga memberikan ketenangan bagi setiap pemilik serta kebahagian bagi setiap anabul..</p>
+            </div>
+            <div class="visi-misi-card">
+              <div class="visi-misi-icon"><i class="ti ti-target"></i></div>
+              <h3>Misi</h3>
+              <ul class="visi-misi-list">
+                <li><i class="ti ti-check"></i><span>Menghadirkan pelayanan profesional melalui pet sitter yang terlatih, komunikatif, dan peduli terhadap kesejahteraan anabul.</span></li>
+                <li><i class="ti ti-check"></i><span>Memberikan laporan perkembangan anabul secara berkala melalui foto, video, dan informasi selama proses perawatan.</span></li>
+                <li><i class="ti ti-check"></i><span>Membangun kemitraan dengan dokter hewan, pet shop, grooming, dan komunitas pecinta kucing.</span></li>
+                <li><i class="ti ti-check"></i><span>Mengembangkan layanan yang mudah diakses serta membuka peluang kerja bagi pet sitter yang peduli terhadap kesejahteraan hewan.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div
+            style="background-color:var(--bc); border: 2px dashed var(--bd); border-radius:20px; padding:24px; text-align:center; max-width:900px; margin:30px auto 0;">
+            <div style="display:flex; justify-content:center; gap:8px; align-items:center; margin-bottom:8px;">
+              <i class="ti ti-heart-filled" style="color:var(--bp);"></i>
+              <span style="font-family:var(--font-heading); font-size:16px; font-weight:600;">Nilai Utama Kami</span>
+            </div>
+            <p style="font-size:14px; color:var(--bm);"><strong>Aman (Safe)</strong> &middot; <strong>Profesional
+                (Professional)</strong> &middot; <strong>Terpercaya (Trustworthy)</strong> &middot; <strong>Penuh Kasih
+                (Loving)</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STRUKTUR ORGANISASI KELOMPOK 7 -->
+      <div class="sec">
+        <div class="sec-header">
+          <div class="sec-label">Struktur Organisasi</div>
+          <div class="sec-title">Tim Di Balik Purr Paws</div>
+          <div class="sec-sub">Dibuat dan dilisensikan secara profesional oleh Kelompok 7.</div>
+          <div class="divider">
+            <div class="dline"></div><i class="ti ti-heart-filled"></i>
+            <div class="dline"></div>
+          </div>
+        </div>
+
+        <div class="org-chart">
+          <!-- Level 1: CEO -->
+          <div class="org-level">
+            <div class="org-card">
+                <!-- Foto -->
+                <img src="desika.jpg" 
+                     alt="Desika Putri Ramdani" 
+                     class="org-avatar-img">
+               <!-- Nama -->
+               <h3>Desika Putri Ramdani</h3>
+               <!-- Jabatan -->
+               <span class="org-role">
+                 Founder & CEO
+               </span>
+               <!-- Deskripsi -->
+              <p class="org-desc">
+                Bertanggung jawab mengelola arah bisnis, pelayanan, serta memastikan setiap anabul mendapatkan perawatan terbaik.
+              </p>
+               
+            </div>
+          </div>
+
+          
+           <!-- Level 2: Tim Inti -->
+           <div class="org-level">
+
+           <!-- Wina -->
+           <div class="org-card" style="border-color: var(--bt);">
+
+               <img src="wina.jpg"
+                    alt="Wina Purnamasari"
+                    class="org-avatar-img">
+
+               <h3>Wina Purnamasari</h3>
+
+               <span class="org-role" style="background-color: var(--br); color: var(--bw);">
+                    Website Designer & Developer
+               </span>
+
+               <p class="org-desc">
+                   Bertanggung jawab merancang, mengembangkan, serta mengelola website Purr Paws agar tampil menarik, responsif, dan memberikan pengalaman terbaik bagi pengguna.
+               </p>
+
+           </div>
+
+           <!-- Siti -->
+          <div class="org-card" style="border-color: var(--bt);">
+
+               <img src="siti.jpg"
+                    alt="Siti Fahrisa Ika Lestari"
+                    class="org-avatar-img">
+
+               <h3>Siti Fahrisa Ika Lestari</h3>
+
+               <span class="org-role" style="background-color: var(--br); color: var(--bw);">
+               Creative Director
+               </span>
+
+               <p class="org-desc">
+                  Bertanggung jawab mengembangkan konsep visual, membuat konten kreatif, serta menjaga identitas visual Purr Paws agar tetap menarik dan konsisten.
+               </p>
+   
+          </div>
+
+        </div>
+
+          <!-- Level 3: Tim Operasional -->
+          <div class="org-level">
+
+             <!-- Pet Sitter -->
+            <div class="org-card">
+              <div class="org-avatar">
+                <i class="ti ti-cat"></i>
+            </div>
+
+            <h3>Pet Sitter</h3>
+
+            <span class="org-role">
+              Full-Time & Freelance
+           </span>
+
+            <p class="org-desc">
+              Bertugas merawat anabul secara langsung di rumah pelanggan, mulai dari memberi makan, bermain, membersihkan litter box, hingga memastikan anabul tetap nyaman selama pemilik bepergian.
+            </p>
+          </div>
+
+          <!-- Pet Transport -->
+          <div class="org-card">
+           <div class="org-avatar">
+            <i class="ti ti-motorbike"></i>
+          </div>
+
+          <h3>Pet Transport</h3>
+
+          <span class="org-role">
+            Pickup & Drop Service
+          </span>
+
+         <p class="org-desc">
+            Bertugas menjemput dan mengantar anabul ke klinik hewan, pet shop, grooming, atau lokasi lainnya dengan mengutamakan keamanan, kenyamanan, dan ketepatan waktu.
+         </p>
+       </div>
+       </div>
+      </div>
+    </div>
+    </div> <!-- penutup: pg-tentang (sebelumnya hilang, ini penyebab bug) -->
+
+
+    <!-- 3. LAYANAN -->
+    <div class="page" id="pg-layanan">
+      <div
+        style="background-color: var(--bl); padding: 50px 24px; text-align: center; border-bottom: 2px dashed var(--bd);">
+        <div class="sec-label">Daftar Produk</div>
+        <div class="sec-title">Layanan Lengkap Kami</div>
+        <p style="font-size: 15px; color: var(--bm); max-width: 500px; margin: 8px auto 0;">Silakan pilih layanan asuh
+          atau kurir kucing yang paling sesuai untuk kebutuhan anabul kesayangan.</p>
+      </div>
+
+      <div class="sec">
+        <div class="g2">
+          <!-- 1 -->
+          <div class="card" style="padding: 30px;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+              <div class="card-icon" style="margin-bottom:0;"><i class="ti ti-home"></i></div>
+              <h3 style="margin-bottom:0; font-size:20px;">Home Cat Sitting</h3>
+            </div>
+            <p>Sitter berpengalaman kami mendatangi rumah Anda untuk merawat kucing. Sitter akan memberi makan,
+              mengganti air minum bersih, membersihkan litter box pasir dari kotoran, menyisir bulu, mengajak bermain
+              agar tidak stres, serta menyemprotkan antiseptik ruangan.</p>
+            <div
+              style="margin-top:14px; padding:12px; background:var(--bl); border-radius:12px; font-size:12px; color:var(--br);">
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Durasi kunjungan: 1.5 - 2 Jam</div>
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Kirim update foto & video real-time via WA
+              </div>
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Termasuk sesi grooming kering (sisir bulu)
+              </div>
+            </div>
+            <div class="card-price">Mulai dari Rp 75.000 / Kunjungan</div>
+            <button class="btn-primary" style="margin-top:14px;" onclick="goPage('kontak')">
+              <i class="ti ti-shopping-cart"></i> Pesan Sekarang
+            </button>
+          </div>
+          <!-- 2 -->
+          <div class="card" style="padding: 30px;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+              <div class="card-icon" style="margin-bottom:0;"><i class="ti ti-car"></i></div>
+              <h3 style="margin-bottom:0; font-size:20px;">Cat Escort</h3>
+            </div>
+            <p>Transportasi khusus kucing ber-AC. Menggunakan pet cargo premium khusus yang dijamin kokoh dan bersih.
+              Sangat cocok bagi pemilik kucing yang tidak memiliki kendaraan pribadi atau tidak sempat mendampingi
+              kucing berpergian.</p>
+            <div
+              style="margin-top:14px; padding:12px; background:var(--bl); border-radius:12px; font-size:12px; color:var(--br);">
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Mobil ber-AC bersih disteril lampu UV
+              </div>
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Dipandu oleh pengemudi bersertifikasi
+                animal handler</div>
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Update lokasi berkala (live share
+                location)</div>
+            </div>
+            <div class="card-price">Mulai dari Rp 50.000 / Perjalanan</div>
+            <button class="btn-primary" style="margin-top:14px;" onclick="goPage('kontak')">
+              <i class="ti ti-shopping-cart"></i> Pesan Sekarang
+            </button>
+          </div>
+          <!-- 3 -->
+          <div class="card" style="padding: 30px;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+              <div class="card-icon" style="margin-bottom:0;"><i class="ti ti-sparkles"></i></div>
+              <h3 style="margin-bottom:0; font-size:20px;">Grooming Partner</h3>
+            </div>
+            <p>Kami menjemput kucing Anda di rumah, membawanya ke salon pet grooming mitra terbaik pilihan Anda,
+              mendampingi kucing mandi/potong bulu agar tenang, dan mengantarkannya kembali dalam kondisi wangi, bersih,
+              dan bebas kutu atau jamur.</p>
+            <div
+              style="margin-top:14px; padding:12px; background:var(--bl); border-radius:12px; font-size:12px; color:var(--br);">
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Salon mitra terakreditasi bersih dan ramah
+                hewan</div>
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Foto before & after proses pembersihan
+                bulu</div>
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Pendampingan penuh selama anabul
+                dimandikan</div>
+            </div>
+            <div class="card-price">Tarif Escort + Biaya Salon Pilihan</div>
+            <button class="btn-primary" style="margin-top:14px;" onclick="openWA()">
+              <i class="ti ti-brand-whatsapp"></i> Tanya Salon Mitra
+            </button>
+          </div>
+          <!-- 4 -->
+          <div class="card" style="padding: 30px;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+              <div class="card-icon" style="margin-bottom:0;"><i class="ti ti-stethoscope"></i></div>
+              <h3 style="margin-bottom:0; font-size:20px;">Vet Care Partner</h3>
+            </div>
+            <p>Layanan antar-jemput dan pendampingan konsultasi medis ke dokter hewan terpercaya. Kami membantu membuat
+              janji temu klinik, memegang kucing agar tenang saat disuntik vaksin/diperiksa, menebus obat resep, dan
+              mengantarkan kembali.</p>
+            <div
+              style="margin-top:14px; padding:12px; background:var(--bl); border-radius:12px; font-size:12px; color:var(--br);">
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Pendaftaran janji temu klinis secara
+                online</div>
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Penanganan resep obat secara akurat dan
+                transparan</div>
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Laporan medis pasca pemeriksaan dokter
+              </div>
+            </div>
+            <div class="card-price">Mulai dari Rp 50.000 / Perjalanan</div>
+            <button class="btn-primary" style="margin-top:14px;" onclick="goPage('kontak')">
+              <i class="ti ti-shopping-cart"></i> Pesan Sekarang
+            </button>
+          </div>
+          <!-- 5 -->
+          <div class="card" style="padding: 30px;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+              <div class="card-icon" style="margin-bottom:0;"><i class="ti ti-shopping-bag"></i></div>
+              <h3 style="margin-bottom:0; font-size:20px;">Pet Shop Partner</h3>
+            </div>
+            <p>Kelebihan stok pakan basah atau kering habis mendadak? Pasir kucing kotor? Gunakan jasa belanja titip
+              kami. Kami akan membelikan produk pakan anabul, suplemen vitamin, pasir gumpal wangi, mainan gigitan, dan
+              langsung mengirimkannya ke rumah.</p>
+            <div
+              style="margin-top:14px; padding:12px; background:var(--bl); border-radius:12px; font-size:12px; color:var(--br);">
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Bebas konsultasi merk pakan/pasir kucing
+                terbaik</div>
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Bukti struk belanja asli dilampirkan
+                transparan</div>
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Pengiriman instan aman di hari yang sama
+              </div>
+            </div>
+            <div class="card-price">Konsultasi Gratis &middot; Jasa Titip Menyesuaikan</div>
+            <button class="btn-primary" style="margin-top:14px;" onclick="openWA()">
+              <i class="ti ti-brand-whatsapp"></i> Belanja Titip
+            </button>
+          </div>
+          <!-- 6 -->
+          <div class="card" style="padding: 30px;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+              <div class="card-icon" style="margin-bottom:0;"><i class="ti ti-building-community"></i></div>
+              <h3 style="margin-bottom:0; font-size:20px;">Boarding Partner</h3>
+            </div>
+            <p>Jika Anda harus bepergian ke luar kota dalam jangka panjang, kami membantu mencarikan hotel kucing / pet
+              boarding mitra tepercaya yang bersih dan bebas stres, menjemput anabul, mengantarkan ke hotel boarding,
+              serta mengirim update kondisi rutin.</p>
+            <div
+              style="margin-top:14px; padding:12px; background:var(--bl); border-radius:12px; font-size:12px; color:var(--br);">
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Rekomendasi hotel kucing eksklusif ber-AC
+              </div>
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Update berkala kondisi anabul dari
+                boarding</div>
+              <div><i class="ti ti-check-round" style="color:var(--bt);"></i> Layanan antar-jemput dari rumah ke
+                boarding</div>
+            </div>
+            <div class="card-price">Mulai dari Rp 100.000 / Malam</div>
+            <button class="btn-primary" style="margin-top:14px;" onclick="goPage('kontak')">
+              <i class="ti ti-shopping-cart"></i> Pesan Sekarang
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. GALERI -->
+    <div class="page" id="pg-galeri">
+      <div
+        style="background-color: var(--bl); padding: 50px 24px; text-align: center; border-bottom: 2px dashed var(--bd);">
+        <div class="sec-label">Galeri Foto</div>
+        <div class="sec-title">Momen Bahagia Bersama Kucing</div>
+        <p style="font-size: 15px; color: var(--bm); max-width: 450px; margin: 8px auto 0;">Dokumentasi nyata kegiatan
+          pengasuhan dan kurir antar-jemput kucing yang kami abadikan.</p>
+      </div>
+
+      <div class="sec">
+        <div class="galeri-tabs">
+          <span class="gtab active" onclick="filterGaleri('semua', this)">Semua</span>
+          <span class="gtab" onclick="filterGaleri('sitting', this)">Cat Sitting</span>
+          <span class="gtab" onclick="filterGaleri('escort', this)">Cat Escort</span>
+          <span class="gtab" onclick="filterGaleri('grooming', this)">Grooming</span>
+          <span class="gtab" onclick="filterGaleri('boarding', this)">Boarding</span>
+        </div>
+
+        <div class="galeri-grid" id="galeriGrid">
+          <div class="galeri-item" data-cat="sitting">
+            <i class="ti ti-home-heart"></i>
+            <span class="galeri-item-overlay">Home Sitting</span>
+          </div>
+          <div class="galeri-item" data-cat="escort">
+            <i class="ti ti-car-suv"></i>
+            <span class="galeri-item-overlay">Cat Escort</span>
+          </div>
+          <div class="galeri-item" data-cat="grooming">
+            <i class="ti ti-sparkles"></i>
+            <span class="galeri-item-overlay">Grooming Day</span>
+          </div>
+          <div class="galeri-item" data-cat="boarding">
+            <i class="ti ti-building-community"></i>
+            <span class="galeri-item-overlay">Pet Boarding</span>
+          </div>
+          <div class="galeri-item" data-cat="sitting">
+            <i class="ti ti-paw"></i>
+            <span class="galeri-item-overlay">Feeding Time</span>
+          </div>
+          <div class="galeri-item" data-cat="escort">
+            <i class="ti ti-heart"></i>
+            <span class="galeri-item-overlay">Safe Trip</span>
+          </div>
+          <div class="galeri-item" data-cat="grooming">
+            <i class="ti ti-mood-smile-beam"></i>
+            <span class="galeri-item-overlay">Happy Bath</span>
+          </div>
+          <div class="galeri-item" data-cat="boarding">
+            <i class="ti ti-moon-stars"></i>
+            <span class="galeri-item-overlay">Good Night</span>
+          </div>
+        </div>
+        <p style="text-align:center; font-size:13px; color:var(--bm); margin-top:24px;">Foto dokumentasi riil dapat
+          dilihat setiap hari di Instagram kami <strong style="color:var(--bt);">@purrpaws.cat</strong>.</p>
+      </div>
+    </div>
+
+    <!-- 5. TESTIMONI -->
+    <div class="page" id="pg-testimoni">
+      <div
+        style="background-color: var(--bl); padding: 50px 24px; text-align: center; border-bottom: 2px dashed var(--bd);">
+        <div class="sec-label">Daftar Klien</div>
+        <div class="sec-title">Ulasan Jujur Pemilik Kucing</div>
+        <p style="font-size: 15px; color: var(--bm); max-width: 500px; margin: 8px auto 0;">Lebih dari 200 pemilik
+          kucing di Bandung mempercayakan anabulnya kepada Purr Paws.</p>
+      </div>
+
+      <div class="sec">
+        <div class="testi-stats">
+          <div class="testi-stat-box">
+            <div class="stat-num" data-target="4.9" data-decimals="1">0</div>
+            <div class="stat-stars">★★★★★</div>
+            <div class="stat-label">Rating Kepuasan</div>
+          </div>
+          <div class="testi-stat-box">
+            <div class="stat-num" data-target="200" data-suffix="+">0</div>
+            <div class="stat-label">Cat Parent Aktif</div>
+          </div>
+          <div class="testi-stat-box">
+            <div class="stat-num" data-target="500" data-suffix="+">0</div>
+            <div class="stat-label">Pengantaran Selesai</div>
+          </div>
+        </div>
+
+        <div class="g3">
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Layanan cat sitting Purr Paws sangat membantu! Kucing saya terawat dengan baik saat saya liburan. Sitter
+              ramah dan selalu kirim update foto pas feeding."</p>
+            <div class="testi-author">
+              <div class="avatar">DA</div>
+              <div>
+                <div class="author-name">Dinda A.</div>
+                <div class="author-sub">Cat Sitting &bull; Dago, Bandung</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Mengantar kucing ke klinik dokter hewan kini tak perlu khawatir lagi semenjak ada Purr Paws. Driver-nya
+              sangat sabar memegang kucing saat diperiksa."</p>
+            <div class="testi-author">
+              <div class="avatar">RP</div>
+              <div>
+                <div class="author-name">Ricky P.</div>
+                <div class="author-sub">Cat Escort &bull; Ciumbuleuit, Bandung</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Tempat penitipan hotel kucing yang direkomendasikan bersih, luas, dan wangi. Cargo kurir jemputannya
+              juga steril. Recommended sekali!"</p>
+            <div class="testi-author">
+              <div class="avatar">NS</div>
+              <div>
+                <div class="author-name">Nadia S.</div>
+                <div class="author-sub">Boarding &bull; Buah Batu, Bandung</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Grooming anabul saya bersih wangi berkilau! Purr Paws mendampingi anabul mandi sampai selesai dan
+              dilaporkan lewat video. Puas!"</p>
+            <div class="testi-author">
+              <div class="avatar">KL</div>
+              <div>
+                <div class="author-name">Karen L.</div>
+                <div class="author-sub">Grooming &bull; Antapani, Bandung</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Responsif dan komunikatif! Saya sibuk kerja kantoran shift malam, berkat cat sitting harian Purr Paws,
+              makan malam kucing saya terjadwal teratur."</p>
+            <div class="testi-author">
+              <div class="avatar">AM</div>
+              <div>
+                <div class="author-name">Ayu M.</div>
+                <div class="author-sub">Cat Sitting &bull; Lembang</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Pet cargo steril dan wangi ac mobil dingin. Kucing persia saya sampai ke tempat pacak dengan selamat
+              tanpa mengeong panik di jalan."</p>
+            <div class="testi-author">
+              <div class="avatar">FH</div>
+              <div>
+                <div class="author-name">Fandi H.</div>
+                <div class="author-sub">Cat Escort &bull; Cimahi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. FAQ -->
+    <div class="page" id="pg-faq">
+      <div
+        style="background-color: var(--bl); padding: 50px 24px; text-align: center; border-bottom: 2px dashed var(--bd);">
+        <div class="sec-label">Tanya Jawab</div>
+        <div class="sec-title">Pertanyaan Umum (FAQ)</div>
+        <p style="font-size: 15px; color: var(--bm); max-width: 450px; margin: 8px auto 0;">Jawaban atas beberapa
+          pertanyaan yang paling sering diajukan oleh pemilik kucing.</p>
+      </div>
+
+      <div class="sec">
+        <div class="faq-wrapper">
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">Bagaimana cara memesan layanan Purr Paws? <i class="ti ti-plus faq-icon"></i></div>
+            <div class="faq-a">Gampang kok! 😊 Kamu cukup menghubungi kami melalui WhatsApp atau mengisi formulir di halaman Kontak. 
+              Setelah itu, tim Purr Paws akan mengonfirmasi jadwal kunjungan dan kebutuhan anabulmu.
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">Apakah bisa mengasuh lebih dari satu kucing? <i class="ti ti-plus faq-icon"></i>
+            </div>
+            <div class="faq-a">Tentu bisa! Kami siap merawat satu atau beberapa kucing sekaligus.
+               Nanti layanan dan biaya akan disesuaikan dengan jumlah anabul serta kebutuhan perawatannya.</div>
+          </div>
+
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">Purr Paws melayani area mana saja? <i class="ti ti-plus faq-icon"></i>
+            </div>
+            <div class="faq-a">Saat ini kami melayani area Bandung dan sekitarnya. Kalau lokasimu berada di luar area tersebut, jangan ragu untuk menghubungi kami terlebih dahulu ya. Siapa tahu masih bisa kami bantu.😊</div>
+          </div>
+
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">Apa saja yang dilakukan pet sitter saat berkunjung? <i class="ti ti-plus faq-icon"></i>
+            </div>
+            <div class="faq-a"> Pet sitter kami akan datang sesuai jadwal untuk memberi makan, mengganti air minum, membersihkan litter box, mengajak bermain, dan memastikan anabul tetap
+               nyaman selama kamu sedang beraktivitas atau bepergian.</div>
+          </div>
+
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">Apakah saya akan mendapat kabar tentang kucing selama ditinggal?<i class="ti ti-plus faq-icon"></i></div>
+            <div class="faq-a">Pastinya! Setiap kunjungan dilengkapi Purr Report berupa foto, video, dan cerita singkat mengenai aktivitas anabul. Jadi kamu tetap bisa memantau kondisinya meski sedang jauh dari rumah.</div>
+          </div>
+
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q"> Apakah pet sitter Purr Paws sudah berpengalaman? <i class="ti ti-plus faq-icon"></i></div>
+            <div class="faq-a">Tentu! Tim kami dipilih dengan penuh perhatian dan memiliki pengalaman dalam merawat berbagai karakter kucing. Kami selalu mengutamakan kenyamanan, keamanan, dan kasih sayang dalam setiap kunjungan.</div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:30px;">
+          <p style="font-size: 13px; color: var(--bm); margin-bottom:12px;">Punya pertanyaan spesifik lainnya tentang
+            anabul Anda?</p>
+          <button class="btn-whatsapp" onclick="openWA()">
+            <i class="ti ti-brand-whatsapp"></i> Tanya Admin via WA
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. HUBUNGI KAMI -->
+    <div class="page" id="pg-kontak">
+      <div
+        style="background-color: var(--bl); padding: 50px 24px; text-align: center; border-bottom: 2px dashed var(--bd);">
+        <div class="sec-label">Hubungi Kami</div>
+        <div class="sec-title">Siap Membantu Kucing Kesayangan</div>
+        <p style="font-size: 15px; color: var(--bm); max-width: 450px; margin: 8px auto 0;">Isi formulir pemesanan di
+          bawah atau hubungi langsung via WhatsApp untuk respon cepat.</p>
+      </div>
+
+      <div class="sec">
+        <div class="g2" style="align-items: start;">
+          <!-- Left: Form -->
+          <div>
+            <div class="form-wrap">
+              <div class="form-title">
+                <i class="ti ti-edit" style="color:var(--bt);"></i> Form Pemesanan Layanan
+              </div>
+
+              <div class="fr-row">
+                <div class="fr">
+                  <label>Nama Pemilik *</label>
+                  <input type="text" placeholder="Nama lengkap Anda" id="f-nama" required>
+                </div>
+                <div class="fr">
+                  <label>Nomor WhatsApp *</label>
+                  <input type="text" placeholder="0812-xxxx-xxxx" id="f-wa" required>
+                </div>
+              </div>
+
+              <div class="fr-row">
+                <div class="fr">
+                  <label>Nama Kucing *</label>
+                  <input type="text" placeholder="Nama anabul" id="f-kucing" required>
+                </div>
+                <div class="fr">
+                  <label>Ras / Jenis Kucing</label>
+                  <input type="text" placeholder="Persia, DSH, Anggora" id="f-ras">
+                </div>
+              </div>
+
+              <div class="fr">
+                <label>Pilih Jenis Jasa Layanan *</label>
+                <select id="f-layanan" required>
+                  <option value="">-- Silakan Pilih Layanan --</option>
+                  <option value="sitting">Home Cat Sitting (Kunjungan)</option>
+                  <option value="escort">Cat Escort</option>
+                  <option value="grooming">Grooming Partner</option>
+                  <option value="vet">Vet Care Partner</option>
+                  <option value="shop">Pet Shop Partner</option>
+                  <option value="boarding">Boarding Partner</option>
+                </select>
+              </div>
+
+              <div class="fr-row">
+                <div class="fr">
+                  <label>Tanggal Kunjungan / Jemput *</label>
+                  <input type="date" id="f-tgl" required>
+                </div>
+                <div class="fr">
+                  <label>Waktu Penjemputan *</label>
+                  <input type="time" id="f-jam" required>
+                </div>
+              </div>
+
+              <div class="fr">
+                <label>Alamat Penjemputan / Kunjungan *</label>
+                <input type="text" placeholder="Alamat lengkap rumah Anda" id="f-alamat" required>
+              </div>
+
+              <div class="fr">
+                <label>Pesan Tambahan / Catatan Khusus</label>
+                <textarea placeholder="Kebutuhan makanan khusus porsi, riwayat obat, kucing pemalu dll..."
+                  id="f-pesan"></textarea>
+              </div>
+
+              <button class="btn-primary" style="width:100%; justify-content:center; padding:14px;"
+                onclick="submitForm()">
+                Kirim Pemesanan <i class="ti ti-arrow-right"></i>
+              </button>
+            </div>
+
+            <div class="success-box" id="successBox">
+              <i class="ti ti-circle-check"></i>
+              Pesanan Berhasil Dikirim! Tim Purr Paws akan menghubungi Anda melalui pesan WhatsApp dalam waktu maksimal
+              1 jam untuk verifikasi detail penjemputan. Terima kasih!
+            </div>
+          </div>
+
+          <!-- Right: Contact info & Map -->
+          <div>
+            <div class="contact-info">
+              <h3><i class="ti ti-address-book" style="color:var(--bt);"></i> Detail Kontak Kami</h3>
+
+              <div class="ci-row">
+                <i class="ti ti-brand-whatsapp" style="color:var(--bgreen);"></i>
+                <div>
+                  <div style="font-weight:600; color:var(--br);">WhatsApp Admin</div>
+                  <div style="font-size:12px;">0838-2917-9077</div>
+                </div>
+              </div>
+
+              <div class="ci-row">
+                <i class="ti ti-mail"></i>
+                <div>
+                  <div style="font-weight:600; color:var(--br);">Email Resmi</div>
+                  <div style="font-size:12px;">hello@purrpaws.cat</div>
+                </div>
+              </div>
+
+              <div class="ci-row">
+                <i class="ti ti-map-pin"></i>
+                <div>
+                  <div style="font-weight:600; color:var(--br);">Lokasi Kantor</div>
+                  <div style="font-size:12px;">Jl. Soekarno Hatta No.378 Bandung 40235.</div>
+                </div>
+              </div>
+
+              <div class="ci-row">
+                <i class="ti ti-clock"></i>
+                <div>
+                  <div style="font-weight:600; color:var(--br);">Jam Layanan</div>
+                  <div style="font-size:12px;">Setiap Hari, Pukul 07.00 – 20.00 WIB</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-info" style="margin-top: 14px;">
+              <h3><i class="ti ti-brand-instagram" style="color:var(--bt);"></i> Sosial Media</h3>
+              <div class="ci-row"><i class="ti ti-brand-instagram"></i><span>@purrpaws.cat</span></div>
+              <div class="ci-row"><i class="ti ti-brand-tiktok"></i><span>@purrpaws.cat</span></div>
+              <div class="ci-row"><i class="ti ti-world"></i><span>www.purrpaws.cat</span></div>
+            </div>
+
+            <!-- STYLIZED MAP PLACEHOLDER -->
+            <div class="map-container">
+              <div class="map-bg-effect"></div>
+              <div class="map-tag">
+                <i class="ti ti-map-pin-filled" style="color:var(--bp); font-size:20px;"></i>
+                <div style="font-weight:600; margin-top:2px;">Purr Paws Office</div>
+                <div style="font-size:10px; color:var(--bm);">Jl. Soekarno Hatta No.378 Bandung 40235.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
+            <img src="logo purr paws.png" alt="Purr Paws"
+              style="width:28px; height:28px; background:var(--bl); border-radius:50%; padding:2px;">
+            <span style="font-family:var(--font-heading); font-weight:700; font-size:16px;">Purr Paws</span>
+          </div>
+          <p>Penyedia layanan cat sitting dan pendampingan kebutuhan kucing terpercaya di Bandung. Memberikan perawatan penuh kasih agar anabul tetap nyaman, aman, dan bahagia meski Anda sedang beraktivitas.</p>
+          <div class="footer-socials">
+            <i class="ti ti-brand-instagram"></i>
+            <i class="ti ti-brand-tiktok"></i>
+            <i class="ti ti-brand-facebook"></i>
+            <i class="ti ti-brand-whatsapp" onclick="openWA()"></i>
+          </div>
+        </div>
+
+        <div>
+          <h4>Navigasi</h4>
+          <ul>
+            <li onclick="goPage('beranda')">Beranda</li>
+            <li onclick="goPage('tentang')">Tentang Kami</li>
+            <li onclick="goPage('layanan')">Layanan Kami</li>
+            <li onclick="goPage('galeri')">Galeri Momen</li>
+            <li onclick="goPage('testimoni')">Ulasan Klien</li>
+            <li onclick="goPage('faq')">Tanya Jawab (FAQ)</li>
+            <li onclick="goPage('kontak')">Kontak Kami</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Layanan</h4>
+          <ul>
+            <li onclick="goPage('layanan')">Home Cat Sitting</li>
+            <li onclick="goPage('layanan')">Cat Escort </li>
+            <li onclick="goPage('layanan')">Grooming Partner</li>
+            <li onclick="goPage('layanan')">Vet Care Partner</li>
+            <li onclick="goPage('layanan')">Pet Shop Partner</li>
+            <li onclick="goPage('layanan')">Boarding Partner</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Hubungi Kami</h4>
+          <div class="footer-fi"><i class="ti ti-brand-whatsapp"></i>0838-2917-9077</div>
+          <div class="footer-fi"><i class="ti ti-mail"></i>hello@purrpaws.cat</div>
+          <div class="footer-fi"><i class="ti ti-map-pin"></i>Bandung, Indonesia</div>
+          <div class="footer-fi"><i class="ti ti-clock"></i>07.00 - 20.00 WIB</div>
+        </div>
+      </div>
+
+      <div class="footer-copy">
+        Copyright &copy; 2026 Purr Paws Indonesia. Licensed by Kelompok 7. All rights reserved. &middot; "Setiap
+        dengkuran bahagia dimulai dari langkah kecil penuh kasih sayang."
+      </div>
+    </footer>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <div class="wa-float" onclick="openWA()" role="button" aria-label="Chat WhatsApp Purr Paws">
+    <span class="wa-float-tooltip">Chat kami yuk! 🐾</span>
+    <i class="ti ti-brand-whatsapp"></i>
+  </div>
+
+  <script>
+    /* -------------------------------------------------------------
+       WEB AUDIO API SYNTHESIZER FOR CAT MUSIC & SFX
+       ------------------------------------------------------------- */
+    let audioCtx = null;
+    let isPlaying = false;
+    let nextNoteTime = 0.0;
+    let tempo = 100; // BPM
+    let timerId = null;
+    let step = 0;
+
+    // C Major Pentatonic Scale for a warm, sweet, retro chime melody
+    const melody = [
+      64, 67, 72, 0, 67, 69, 76, 0,
+      72, 67, 64, 62, 60, 64, 67, 0,
+      67, 69, 72, 76, 79, 76, 72, 69,
+      67, 64, 62, 60, 62, 64, 60, 0
+    ];
+
+    const bass = [
+      48, 48, 52, 52, 53, 53, 55, 55,
+      48, 48, 45, 45, 50, 50, 55, 55,
+      53, 53, 52, 52, 48, 48, 45, 45,
+      50, 50, 55, 55, 48, 48, 48, 48
+    ];
+
+    // Helper midi to frequency function
+    function mtof(note) {
+      return 440 * Math.pow(2, (note - 69) / 12);
+    }
+
+    // Synthesize a chime melody note (triangle wave)
+    function playMelodyNote(note, time) {
+      if (note === 0) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(mtof(note), time);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1100, time);
+
+      gain.gain.setValueAtTime(0, time);
+      gain.gain.linearRampToValueAtTime(0.06, time + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.45);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(time);
+      osc.stop(time + 0.5);
+    }
+
+    // Synthesize a soft bass beat (sine wave)
+    function playBassNote(note, time) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(mtof(note), time);
+
+      gain.gain.setValueAtTime(0, time);
+      gain.gain.linearRampToValueAtTime(0.04, time + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.6);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(time);
+      osc.stop(time + 0.65);
+    }
+
+    // Sequencer loop scheduler
+    function scheduler() {
+      while (nextNoteTime < audioCtx.currentTime + 0.1) {
+        const time = nextNoteTime;
+        const note = melody[step % melody.length];
+        const bassNote = bass[step % bass.length];
+
+        // Play melody
+        if (step % 2 === 0) {
+          playMelodyNote(note, time);
+        } else if (Math.random() > 0.45) {
+          playMelodyNote(note, time);
+        }
+
+        // Play bass rhythm
+        if (step % 4 === 0) {
+          playBassNote(bassNote, time);
+        }
+
+        const secondsPerBeat = 60.0 / tempo;
+        nextNoteTime += 0.5 * secondsPerBeat; // 8th note duration
+        step++;
+      }
+      timerId = setTimeout(scheduler, 25);
+    }
+
+    // Synthesize a cute, high-quality kitty "meow" sound
+    function playMeow() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gainNode = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc2.type = 'sawtooth';
+
+      // Meow frequency pitch bend
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.linearRampToValueAtTime(680, now + 0.14);
+      osc.frequency.exponentialRampToValueAtTime(380, now + 0.5);
+
+      osc2.frequency.setValueAtTime(325, now);
+      osc2.frequency.linearRampToValueAtTime(685, now + 0.14);
+      osc2.frequency.exponentialRampToValueAtTime(385, now + 0.5);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1400, now);
+      filter.Q.setValueAtTime(2, now);
+
+      // Gain Envelope
+      gainNode.gain.setValueAtTime(0, now);
+      gainNode.gain.linearRampToValueAtTime(0.12, now + 0.08);
+      gainNode.gain.linearRampToValueAtTime(0.08, now + 0.2);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+
+      osc.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + 0.55);
+      osc2.stop(now + 0.55);
+    }
+
+    // Play a soft high chime sound for page/nav click
+    function playSoftClick() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(800, now);
+      osc.frequency.exponentialRampToValueAtTime(1100, now + 0.04);
+
+      gain.gain.setValueAtTime(0.02, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.1);
+    }
+
+    // Toggle Background Music
+    function toggleMusic() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+
+      if (isPlaying) {
+        isPlaying = false;
+        clearTimeout(timerId);
+        document.getElementById('music-icon').className = 'ti ti-music-off';
+        document.getElementById('music-text').innerText = 'Musik Mati';
+        document.querySelector('.music-toggle-btn').classList.remove('playing');
+      } else {
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        isPlaying = true;
+        nextNoteTime = audioCtx.currentTime;
+        step = 0;
+        scheduler();
+        document.getElementById('music-icon').className = 'ti ti-music';
+        document.getElementById('music-text').innerText = 'Musik Nyala';
+        document.querySelector('.music-toggle-btn').classList.add('playing');
+
+        // Play meow sound upon activation
+        playMeow();
+      }
+    }
+
+    /* -------------------------------------------------------------
+       SPA TABS AND ANIMATED PAGE TRANSITIONS
+       ------------------------------------------------------------- */
+    function goPage(id) {
+      const currentActive = document.querySelector('.page.active');
+      const targetPage = document.getElementById('pg-' + id);
+      const targetLink = document.getElementById('nl-' + id);
+
+      if (!targetPage) return;
+      if (currentActive === targetPage) return;
+
+      // Play click sound
+      playSoftClick();
+
+      // Toggle nav active classes
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      if (targetLink) targetLink.classList.add('active');
+
+      if (currentActive) {
+        // Step 1: Fade out active page
+        currentActive.style.opacity = '0';
+        currentActive.style.transform = 'translateY(-15px)';
+
+        setTimeout(() => {
+          currentActive.classList.remove('active');
+          currentActive.style.display = 'none';
+
+          // Step 2: Prepare target page
+          targetPage.classList.add('active');
+          targetPage.style.display = 'block';
+          targetPage.style.opacity = '0';
+          targetPage.style.transform = 'translateY(15px)';
+
+          // Trigger reflow
+          targetPage.offsetHeight;
+
+          // Step 3: Fade in target page
+          targetPage.style.opacity = '1';
+          targetPage.style.transform = 'translateY(0)';
+
+          // Scroll to top smoothly
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 250);
+      } else {
+        targetPage.classList.add('active');
+        targetPage.style.display = 'block';
+        targetPage.style.opacity = '1';
+        targetPage.style.transform = 'translateY(0)';
+      }
+    }
+
+    /* -------------------------------------------------------------
+       ACCORDION TOGGLE FOR FAQ
+       ------------------------------------------------------------- */
+    function toggleFaq(el) {
+      playSoftClick();
+      const items = document.querySelectorAll('.faq-item');
+      const isOpen = el.classList.contains('open');
+
+      // Close all first
+      items.forEach(item => {
+        item.classList.remove('open');
+      });
+
+      // Toggle clicked item
+      if (!isOpen) {
+        el.classList.add('open');
+      }
+    }
+
+    /* -------------------------------------------------------------
+       GALLERY TAB FILTERS
+       ------------------------------------------------------------- */
+    function filterGaleri(cat, el) {
+      playSoftClick();
+
+      // Toggle active tab class
+      document.querySelectorAll('.gtab').forEach(tab => tab.classList.remove('active'));
+      el.classList.add('active');
+
+      // Filter grid items
+      document.querySelectorAll('#galeriGrid .galeri-item').forEach(item => {
+        if (cat === 'semua' || item.dataset.cat === cat) {
+          item.style.display = 'flex';
+          // Add zoom animation
+          item.style.transform = 'scale(0.9)';
+          setTimeout(() => {
+            item.style.transform = 'scale(1)';
+          }, 50);
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    /* -------------------------------------------------------------
+       WHATSAPP INTEGRATION & FORM SUBMISSION
+       ------------------------------------------------------------- */
+    function openWA() {
+      playMeow();
+      window.open('https://wa.me/6283829179077?text=Halo%20Purr%20Paws!%20Saya%20ingin%20bertanya%20mengenai%20layanan%20kurir%20dan%20asuh%20kucing%20Anda.', '_blank');
+    }
+
+    function submitForm() {
+      const nama = document.getElementById('f-nama').value;
+      const wa = document.getElementById('f-wa').value;
+      const kucing = document.getElementById('f-kucing').value;
+      const layanan = document.getElementById('f-layanan').value;
+      const tgl = document.getElementById('f-tgl').value;
+      const jam = document.getElementById('f-jam').value;
+      const alamat = document.getElementById('f-alamat').value;
+      const pesan = document.getElementById('f-pesan').value;
+
+      if (!nama || !wa || !kucing || !layanan || !tgl || !jam || !alamat) {
+        alert('Mohon lengkapi semua field bertanda bintang (*) ya cat parent!');
+        return;
+      }
+
+      playMeow();
+
+      // Show Success Box
+      document.getElementById('successBox').style.display = 'block';
+
+      // Celebratory paw confetti burst
+      launchConfetti();
+
+      // Disable form interactions
+      const formWrap = document.querySelector('.form-wrap');
+      formWrap.style.opacity = '0.5';
+      formWrap.style.pointerEvents = 'none';
+
+      // Clear values
+      setTimeout(() => {
+        // Option to auto-redirect to WA with filled text
+        const waMsg = `Halo Purr Paws! Saya ingin pesan layanan:\nNama Pemilik: ${nama}\nNo WA: ${wa}\nNama Kucing: ${kucing}\nLayanan: ${layanan}\nTanggal/Jam: ${tgl} / ${jam}\nAlamat: ${alamat}\nCatatan: ${pesan}`;
+        const waUrl = `https://wa.me/6283829179077?text=${encodeURIComponent(waMsg)}`;
+        window.open(waUrl, '_blank');
+      }, 1500);
+    }
+
+    /* -------------------------------------------------------------
+       INTERACTIVE MOUSE PAW TRAIL EFFECT
+       ------------------------------------------------------------- */
+    let lastPawTime = 0;
+    document.addEventListener('mousemove', function (e) {
+      const now = Date.now();
+      if (now - lastPawTime < 150) return; // limit creation rate
+      lastPawTime = now;
+
+      const paw = document.createElement('div');
+      paw.className = 'paw-trail';
+      paw.innerHTML = '🐾';
+      paw.style.left = e.pageX + 'px';
+      paw.style.top = e.pageY + 'px';
+
+      const size = Math.random() * 8 + 10;
+      const rotation = Math.random() * 60 - 30;
+      paw.style.fontSize = size + 'px';
+      paw.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
+
+      document.body.appendChild(paw);
+
+      // Trigger transition
+      setTimeout(() => {
+        paw.style.opacity = '0';
+        paw.style.transform = `translate(-50%, -100%) scale(0.4) rotate(${rotation}deg)`;
+      }, 100);
+
+      // Cleanup
+      setTimeout(() => {
+        paw.remove();
+      }, 900);
+    });
+
+    // Add click listener to trigger meow sounds on decorative paw elements and buttons
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.card') || e.target.closest('.btn-primary') || e.target.closest('.why-card') || e.target.closest('.nav-logo')) {
+        playSoftClick();
+      }
+    });
+
+    /* -------------------------------------------------------------
+       SCROLL REVEAL ANIMATION (IntersectionObserver)
+       ------------------------------------------------------------- */
+    (function initScrollReveal() {
+      // Selectors for elements that should animate in as they enter view
+      const revealSelectors = [
+        '.sec-header', '.card', '.why-card', '.step', '.testi-card',
+        '.testi-stat-box', '.faq-item', '.org-card', '.visi-misi-card',
+        '.timeline-item', '.cta-box', '.gtab', '.galeri-item', '.sejarah-card'
+      ];
+
+      const els = document.querySelectorAll(revealSelectors.join(','));
+
+      els.forEach((el) => {
+        el.classList.add('reveal');
+
+        // Stagger delay based on position among its siblings, capped so it never feels sluggish
+        const parent = el.parentElement;
+        const siblings = parent ? Array.from(parent.children).filter(c => c === el || (c.matches && revealSelectors.some(s => c.matches(s)))) : [];
+        const idx = siblings.indexOf(el);
+        const delay = Math.min(idx >= 0 ? idx : 0, 6) * 0.09;
+        el.style.transitionDelay = delay.toFixed(2) + 's';
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target); // reveal once, keep it visible afterwards
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -60px 0px'
+      });
+
+      els.forEach((el) => observer.observe(el));
+
+      // Re-check reveal state whenever a page becomes active (SPA tab switch),
+      // since elements hidden via display:none don't get evaluated until they're shown.
+      const pageObserver = new MutationObserver((mutations) => {
+        mutations.forEach((m) => {
+          if (m.attributeName === 'class' && m.target.classList.contains('active')) {
+            m.target.querySelectorAll(revealSelectors.join(',')).forEach((el) => {
+              if (!el.classList.contains('in-view')) {
+                observer.observe(el);
+              }
+            });
+          }
+        });
+      });
+
+      document.querySelectorAll('.page').forEach((page) => {
+        pageObserver.observe(page, { attributes: true });
+      });
+    })();
+
+    /* -------------------------------------------------------------
+       PRELOADER / LOADING SCREEN
+       ------------------------------------------------------------- */
+    window.addEventListener('load', function () {
+      const pre = document.getElementById('preloader');
+      if (!pre) return;
+      // Small minimum delay so the animation is actually seen, even on fast connections
+      setTimeout(() => {
+        pre.classList.add('hidden');
+        setTimeout(() => pre.remove(), 700);
+      }, 700);
+    });
+
+    /* -------------------------------------------------------------
+       SCROLL PROGRESS BAR
+       ------------------------------------------------------------- */
+    (function initScrollProgress() {
+      const bar = document.getElementById('scrollProgress');
+      if (!bar) return;
+
+      function updateProgress() {
+        const activePage = document.querySelector('.page.active') || document.documentElement;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      }
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+      updateProgress();
+
+      // Reset visually to top whenever the SPA switches page
+      const origGoPage = window.goPage;
+      if (typeof origGoPage === 'function') {
+        window.goPage = function (id) {
+          origGoPage(id);
+          setTimeout(updateProgress, 300);
+        };
+      }
+    })();
+
+    /* -------------------------------------------------------------
+       3D CARD TILT ON HOVER
+       ------------------------------------------------------------- */
+    (function initCardTilt() {
+      const tiltSelectors = '.card, .why-card, .testi-card';
+      const maxTilt = 8; // degrees
+
+      function attachTilt(el) {
+        if (el.dataset.tiltReady) return;
+        el.dataset.tiltReady = '1';
+        el.classList.add('tilt-card');
+
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y / rect.height) - 0.5) * -maxTilt;
+          const rotateY = ((x / rect.width) - 0.5) * maxTilt;
+          el.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) translateY(0)';
+        });
+      }
+
+      // Attach to whatever exists now, and to anything that appears later (SPA pages)
+      document.querySelectorAll(tiltSelectors).forEach(attachTilt);
+
+      const mo = new MutationObserver(() => {
+        document.querySelectorAll(tiltSelectors).forEach(attachTilt);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    })();
+
+    /* -------------------------------------------------------------
+       ANIMATED STAT COUNTERS
+       ------------------------------------------------------------- */
+    (function initStatCounters() {
+      const counters = document.querySelectorAll('.stat-num[data-target]');
+      if (!counters.length) return;
+
+      function animateCounter(el) {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1400;
+        const start = performance.now();
+
+        function tick(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+          const value = target * eased;
+          el.textContent = value.toFixed(decimals) + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            el.textContent = target.toFixed(decimals) + suffix;
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            counterObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+
+      counters.forEach((el) => counterObserver.observe(el));
+    })();
+
+    /* -------------------------------------------------------------
+       CONFETTI / PAW BURST (celebration on successful form submit)
+       ------------------------------------------------------------- */
+    function launchConfetti() {
+      const pieces = ['🐾', '🐱', '💛', '✨'];
+      const count = 36;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+
+        const startX = Math.random() * window.innerWidth;
+        const duration = 1.8 + Math.random() * 1.4;
+        const size = 14 + Math.random() * 14;
+        const spin = (Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 360);
+
+        el.style.left = startX + 'px';
+        el.style.fontSize = size + 'px';
+        el.style.setProperty('--spin', spin + 'deg');
+        el.style.animationDuration = duration + 's';
+        el.style.animationDelay = (Math.random() * 0.3) + 's';
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), (duration + 0.3) * 1000 + 200);
+      }
+    }
+  </script>
+
+</body>
+
+</html>
